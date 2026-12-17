@@ -22,25 +22,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Ensure Android SDK 36 (platform + build-tools)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="$(command -v sdkmanager)"; fi
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
       - run: npm ci --no-audit --no-fund
       - run: npm run build
         env:
           VITE_BASE: './'
-      - name: Add Android platform (if missing)
-        run: npx cap add android || true
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: apps/web/android
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          java -version
-          ls -la
           chmod +x gradlew || true
-          ls -la gradle/wrapper || true
           if ! ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1; then
             echo '===================== BUILD LOG (tail) ====================='
-            tail -120 build.log
+            tail -150 build.log
             exit 1
           fi
           tail -20 build.log
