@@ -25,6 +25,12 @@ npm run preview    # отдать production-сборку
 - Полная RU/EN локализация (i18next)
 - CI: lint отсутствует по осознанному упрощению, но `typecheck + vitest + build` зелёные; деплой-workflow на Pages/APK приложены
 
+## APK для телефона (прототип)
+
+Скачать: **https://github.com/AlfaGideon/Mafia-Russian/releases/download/prototype-latest/app-debug.apk**
+
+Debug-сборка: Android → откройте ссылку в браузере на телефоне → установите, разрешив «установку из неизвестных источников» для браузера/файлового менеджера. Релиз `prototype-latest` пересоздаётся при каждой сборке в ветке `arena/6b134660-mafia-russian`.
+
 ## Деплой
 
 - **Веб:** workflow `Deploy to GitHub Pages` (`.github/workflows/pages.yml`). Чтобы он заработал, нужно **один раз включить Pages**: Настройки репозитория → Pages → Source: **GitHub Actions**. Без этого шаг падает с `404 Get Pages site failed` (нужен админ репозитория).
