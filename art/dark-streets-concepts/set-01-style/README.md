@@ -16,7 +16,7 @@
 9. `09-eliminated-player.png` — заставка выбывшего игрока: пустой стул, потухшая свеча, «ELIMINATED».
 10. `10-victory-role-reveal.png` — победный финал и вскрытие ролей: стол на рассвете, чипы ролей, кнопки реванша/меню.
 
-Дополнительно: обе выбранные ранее опорные картинки лежат в `godot/concept/menu-3d-mock.png` и `godot/concept/night-room-3d-mock.png`.
+Дополнительно: обе выбранные ранее опорные картинки лежат в `art/dark-streets-concepts/menu-3d-mock.png` и `art/dark-streets-concepts/night-room-3d-mock.png`.
 
 Оговорки:
 

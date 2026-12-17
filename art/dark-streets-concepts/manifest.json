@@ -1,0 +1,471 @@
+[
+  {
+    "file": "menu-3d-mock.png",
+    "section": "menu-room-anchors",
+    "width": 1376,
+    "height": 768,
+    "bytes": 1361453
+  },
+  {
+    "file": "night-room-3d-mock.png",
+    "section": "menu-room-anchors",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1073045
+  },
+  {
+    "file": "set-01-style/01-main-menu.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2070251
+  },
+  {
+    "file": "set-01-style/02-day-discussion.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2177757
+  },
+  {
+    "file": "set-01-style/03-day-vote.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2097244
+  },
+  {
+    "file": "set-01-style/04-splash-loading.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2082635
+  },
+  {
+    "file": "set-01-style/05-settings-menu.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2063889
+  },
+  {
+    "file": "set-01-style/06-night-mafia.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2158414
+  },
+  {
+    "file": "set-01-style/07-night-doctor.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2316500
+  },
+  {
+    "file": "set-01-style/08-night-sheriff.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2244420
+  },
+  {
+    "file": "set-01-style/09-eliminated-player.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2099655
+  },
+  {
+    "file": "set-01-style/10-victory-role-reveal.png",
+    "section": "set-01-style",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2214191
+  },
+  {
+    "file": "set-02-style-missing/11-lobby-room.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2241680
+  },
+  {
+    "file": "set-02-style-missing/12-role-reveal.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2213206
+  },
+  {
+    "file": "set-02-style-missing/13-night-transition.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 1806446
+  },
+  {
+    "file": "set-02-style-missing/14-morning-newspaper.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2322408
+  },
+  {
+    "file": "set-02-style-missing/15-sheriff-verdict.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2489174
+  },
+  {
+    "file": "set-02-style-missing/16-spectator-ghost.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2403032
+  },
+  {
+    "file": "set-02-style-missing/17-store-shop.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2224912
+  },
+  {
+    "file": "set-02-style-missing/18-role-codex.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2519525
+  },
+  {
+    "file": "set-02-style-missing/19-how-to-play.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2259542
+  },
+  {
+    "file": "set-02-style-missing/20-pause-menu.png",
+    "section": "set-02-style-missing",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2064241
+  },
+  {
+    "file": "set-03-more/21-last-words.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2272645
+  },
+  {
+    "file": "set-03-more/22-don-role.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2217933
+  },
+  {
+    "file": "set-03-more/23-maniac-role.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2378727
+  },
+  {
+    "file": "set-03-more/24-cupid-lovers.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2307597
+  },
+  {
+    "file": "set-03-more/25-achievement-reward.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2433134
+  },
+  {
+    "file": "set-03-more/26-profile-avatar-select.png",
+    "section": "set-03-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2410196
+  },
+  {
+    "file": "set-04-more/27-mafia-briefing.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2318801
+  },
+  {
+    "file": "set-04-more/28-morning-no-kill.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2293241
+  },
+  {
+    "file": "set-04-more/29-lovers-linked-fate.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2375107
+  },
+  {
+    "file": "set-04-more/30-rank-up.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2308667
+  },
+  {
+    "file": "set-04-more/31-credits.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2188603
+  },
+  {
+    "file": "set-04-more/32-opening-cutscene.png",
+    "section": "set-04-more",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2225986
+  },
+  {
+    "file": "set-05-ru/33-ru-main-menu.png",
+    "section": "set-05-ru",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2049218
+  },
+  {
+    "file": "set-05-ru/34-ru-day-vote.png",
+    "section": "set-05-ru",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2119058
+  },
+  {
+    "file": "set-05-ru/35-ru-settings-menu.png",
+    "section": "set-05-ru",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2090902
+  },
+  {
+    "file": "set-05-ru/36-ru-eliminated.png",
+    "section": "set-05-ru",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2118149
+  },
+  {
+    "file": "set-05-ru/37-ru-loading.png",
+    "section": "set-05-ru",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2051490
+  },
+  {
+    "file": "set-06-ru-core/38-ru-role-reveal.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2294876
+  },
+  {
+    "file": "set-06-ru-core/39-ru-day-discussion.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2279847
+  },
+  {
+    "file": "set-06-ru-core/40-ru-night-mafia.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2136649
+  },
+  {
+    "file": "set-06-ru-core/41-ru-night-doctor.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2330529
+  },
+  {
+    "file": "set-06-ru-core/42-ru-night-sheriff.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2511835
+  },
+  {
+    "file": "set-06-ru-core/43-ru-morning-newspaper.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2403837
+  },
+  {
+    "file": "set-06-ru-core/44-ru-victory-role-reveal.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2341627
+  },
+  {
+    "file": "set-06-ru-core/45-ru-pause-menu.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2024411
+  },
+  {
+    "file": "set-06-ru-core/46-ru-how-to-play.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2287807
+  },
+  {
+    "file": "set-06-ru-core/47-ru-lobby-room.png",
+    "section": "set-06-ru-core",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2205798
+  },
+  {
+    "file": "set-07-ru-advanced/48-ru-last-words.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2227361
+  },
+  {
+    "file": "set-07-ru-advanced/49-ru-don-role.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2143823
+  },
+  {
+    "file": "set-07-ru-advanced/50-ru-maniac-role.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2360574
+  },
+  {
+    "file": "set-07-ru-advanced/51-ru-cupid-lovers.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2272982
+  },
+  {
+    "file": "set-07-ru-advanced/52-ru-achievement-reward.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2187382
+  },
+  {
+    "file": "set-07-ru-advanced/53-ru-profile-avatar-select.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2344867
+  },
+  {
+    "file": "set-07-ru-advanced/54-ru-spectator-ghost.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2095610
+  },
+  {
+    "file": "set-07-ru-advanced/55-ru-store-shop.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2248660
+  },
+  {
+    "file": "set-07-ru-advanced/56-ru-role-codex.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2428443
+  },
+  {
+    "file": "set-07-ru-advanced/57-ru-opening-title.png",
+    "section": "set-07-ru-advanced",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2368539
+  },
+  {
+    "file": "set-08-ru-polish/58-ru-mafia-briefing.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2229118
+  },
+  {
+    "file": "set-08-ru-polish/59-ru-morning-no-kill.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2239686
+  },
+  {
+    "file": "set-08-ru-polish/60-ru-lovers-linked-fate.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2362920
+  },
+  {
+    "file": "set-08-ru-polish/61-ru-night-transition.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 1596297
+  },
+  {
+    "file": "set-08-ru-polish/62-ru-rank-up.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2254345
+  },
+  {
+    "file": "set-08-ru-polish/63-ru-credits.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 2275968
+  },
+  {
+    "file": "set-08-ru-polish/64-app-icon.png",
+    "section": "set-08-ru-polish",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1912701
+  },
+  {
+    "file": "set-08-ru-polish/65-promo-banner.png",
+    "section": "set-08-ru-polish",
+    "width": 1376,
+    "height": 768,
+    "bytes": 1932667
+  }
+]
