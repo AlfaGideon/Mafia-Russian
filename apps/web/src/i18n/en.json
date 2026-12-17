@@ -1,0 +1,263 @@
+{
+  "app": {
+    "title": "Mafia: Dark Streets",
+    "tagline": "The city sleeps. The Mafia doesn't."
+  },
+  "menu": {
+    "play": "Play",
+    "profile": "Profile",
+    "shop": "Shop",
+    "rules": "Rules",
+    "lang": "Русский"
+  },
+  "common": {
+    "back": "Back",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "skip": "Skip",
+    "next": "Next",
+    "coins": "coins",
+    "close": "Close"
+  },
+  "lobby": {
+    "title": "Lobby — gather the crew",
+    "players": "Players",
+    "addPlayer": "Add player",
+    "removePlayer": "Remove",
+    "randomNames": "Random names",
+    "preset": "Ruleset",
+    "presetClassic": "Classic",
+    "presetSport": "Sport",
+    "presetCustom": "Custom",
+    "voting": "Voting",
+    "votingButtons": "Buttons",
+    "votingOpen": "Open",
+    "votingSecret": "Secret",
+    "votingShout": "Shout it out",
+    "discussion": "Day discussion",
+    "discSpeeches": "Timed roundtable speeches",
+    "discMute": "Mute everyone else during a speech",
+    "discFree": "Free discussion after speeches",
+    "discChat": "Text chat (online)",
+    "discLastWord": "Last word before elimination",
+    "speechSeconds": "Seconds per speech",
+    "timerMode": "Timing",
+    "timerFixed": "Auto timer",
+    "timerManual": "Host presses “Next”",
+    "nightSeconds": "Night seconds (informational)",
+    "tieEliminates": "On a tie, eliminate a random leader",
+    "roleReveal": "Reveal a dead player's role",
+    "roleRevealYes": "Reveal",
+    "roleRevealNo": "Keep hidden until the end",
+    "sheriffVerdict": "Sheriff check wording",
+    "sheriffShort": "Mafia / not mafia",
+    "sheriffSuspicious": "Suspicious / not suspicious",
+    "sheriffAmbiguous": "Vague (“there's something about him”)",
+    "difficulty": "Mode",
+    "diffBeginner": "Beginner — with hints",
+    "diffNormal": "Normal",
+    "diffExpert": "Expert — no hints",
+    "localSeat": "You are playing as",
+    "localSeatNone": "Shared screen (everyone together)",
+    "start": "Start the game",
+    "rolesTitle": "Role lineup",
+    "autoBalance": "Auto-balance",
+    "roleCount": "Count"
+  },
+  "roles": {
+    "civilian": "Civilian",
+    "sheriff": "Sheriff",
+    "doctor": "Doctor",
+    "commissar": "Commissar",
+    "mafia": "Mafia",
+    "don": "Don",
+    "putana": "The Siren",
+    "kamikaze": "Kamikaze",
+    "maniac": "Maniac",
+    "werewolf": "Werewolf",
+    "lover": "Lover"
+  },
+  "game": {
+    "night": {
+      "title": "Night {{day}}. The city sleeps…",
+      "pass": "Pass the device",
+      "passTo": "Pass the device to",
+      "tapContinue": "Tap to make your move",
+      "pick": "Pick a target",
+      "back": "Close your eyes"
+    },
+    "action": {
+      "kill": "Take them out",
+      "heal": "Heal",
+      "check": "Check",
+      "block": "Distract"
+    },
+    "checkResult": "Check result",
+    "checkMafia": "MAFIA",
+    "checkTown": "Town / not mafia",
+    "checkSuspicious": "Suspicious… there is something about them",
+    "checkAmbiguous": "Vague. Maybe yes. Maybe not.",
+    "morning": {
+      "title": "Morning {{day}}. The city wakes up…",
+      "report": "What happened tonight",
+      "calmNight": "A quiet night. Nobody was hurt.",
+      "toDay": "On to the discussion"
+    },
+    "day": {
+      "title": "Day {{day}}. Discussion",
+      "speechOf": "{{name}}'s turn to speak",
+      "speechTimer": "{{seconds}}s left",
+      "nextSpeaker": "Next",
+      "freeDiscussion": "Free discussion",
+      "toVote": "To the vote",
+      "chatSoon": "Chat arrives with the online version",
+      "silence": "Silence… only rain outside."
+    },
+    "vote": {
+      "title": "The vote",
+      "hint": "Who do you think is mafia?",
+      "hintShout": "The crowd roared a name. Who's out?",
+      "hintSecret": "Votes are secret. Anyone can watch the screen",
+      "abstain": "Abstain",
+      "passVote": "Pass the device",
+      "confirmCast": "My vote is {{name}}",
+      "eliminate": "Eliminate {{name}}",
+      "noEliminate": "Eliminate nobody",
+      "result": "Vote results",
+      "tie": "A perfect tie — nobody is eliminated",
+      "votesFor": "{{count}} vote(s)"
+    },
+    "lastWord": {
+      "title": "Last word — {{name}}",
+      "placeholder": "A few words on your way out…",
+      "save": "Said"
+    },
+    "gameover": {
+      "title": "Game over",
+      "townWins": "The town won!",
+      "mafiaWins": "The Mafia won!",
+      "maniacWins": "The maniac won!",
+      "loversWins": "The lovers won!",
+      "revealAll": "Reveal all roles",
+      "coinsEarned": "+{{coins}} coins",
+      "rematch": "Rematch",
+      "toMenu": "Main menu",
+      "survived": "Survived",
+      "dead": "Dead",
+      "achievementsUnlocked": "Achievements unlocked!"
+    },
+    "events": {
+      "game": {
+        "started": "The game begins. Cards are dealt.",
+        "over": "The game is over."
+      },
+      "night": {
+        "falls": "Night falls. The city sleeps…",
+        "killed": "{{name}} was found dead in the morning…"
+      },
+      "doctor": {
+        "saved": "Someone was wounded — but the doctor got there in time!"
+      },
+      "lovers": {
+        "together": "{{name}} did not survive the loss. Lovers don't live apart."
+      },
+      "kamikaze": {
+        "boom": "The kamikaze blew up! {{name}} died too."
+      },
+      "day": {
+        "begins": "Day breaks. Time to talk."
+      },
+      "vote": {
+        "begins": "Discussion is over. Time to vote.",
+        "nobody": "The votes tied — nobody is eliminated.",
+        "eliminated": "The town eliminated {{name}}."
+      }
+    },
+    "aliveList": "Alive: {{alive}} / {{total}}",
+    "dead": "dead"
+  },
+  "profile": {
+    "title": "Profile",
+    "nick": "Street nickname",
+    "level": "Level {{level}}",
+    "xpNext": "{{into}}/150 XP to next level",
+    "games": "Games played: {{n}}",
+    "wins": "Wins: {{n}}",
+    "winrate": "Win rate: {{n}}%",
+    "achievements": "Achievements",
+    "achievementLocked": "???",
+    "history": "Game history",
+    "historyEmpty": "No games yet. Into the night!",
+    "historyWin": "{{winner}} won",
+    "historyLoss": "Defeat",
+    "historyToss": "The table was tied",
+    "noNick": "Nameless"
+  },
+  "achv": {
+    "first_game": {
+      "t": "First Blood",
+      "d": "Play your first game"
+    },
+    "first_win": {
+      "t": "First Shot",
+      "d": "Win your first game"
+    },
+    "games_10": {
+      "t": "Regular",
+      "d": "Play 10 games"
+    },
+    "games_25": {
+      "t": "Street Legend",
+      "d": "Play 25 games"
+    },
+    "wins_5": {
+      "t": "The Overseer",
+      "d": "Win 5 games"
+    },
+    "coins_300": {
+      "t": "Pockets Full",
+      "d": "Earn 300 coins in total"
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "balance": "Your coins: {{n}}",
+    "buy": "Buy",
+    "owned": "Owned",
+    "equip": "Equip",
+    "equipped": "Equipped",
+    "notEnough": "Not enough coins",
+    "section": {
+      "costumes": "Costumes",
+      "city": "City skins",
+      "emotions": "Emotes",
+      "frames": "Avatar frames",
+      "titles": "Titles",
+      "palettes": "Table palettes"
+    },
+    "items": {
+      "suit_bandit": "Bandit's tuxedo",
+      "coat_commissar": "Commissar's coat",
+      "robe_doctor": "Doctor's robe",
+      "wolf_werewolf": "Werewolf fur",
+      "skin_embankment": "Midnight embankment",
+      "skin_soviet_yard": "Soviet backyard",
+      "skin_astoria": "Club “Astoria”",
+      "emoji_laugh": "Laugh",
+      "emoji_smoke": "Light up",
+      "frame_gold": "Gold frame",
+      "title_legend": "Title “Legend of the City”",
+      "title_smotreshy": "Title “The Overseer”",
+      "palette_redblack": "Palette “Black & Red”"
+    }
+  },
+  "rules": {
+    "title": "How to play",
+    "body1": "Town vs the Mafia. By day the town identifies the gangsters by voting; by night the mafia kills. The doctor heals, the sheriff checks, the commissar interrogates.",
+    "body2": "Night: every role acts in turn. Everyone else plays minigames online and earns coins.",
+    "body3": "Day: roundtable speeches, free discussion, a vote. The town wins by wiping out the mafia. The mafia wins by equalling the town in numbers.",
+    "body4": "Last words, Dons, Sirens, kamikazes, maniacs and werewolves — all toggled in the lobby settings.",
+    "body5": "Coins: +50 for a win, minigames, achievements. Spend on costumes, city skins, emotes and titles."
+  }
+}
