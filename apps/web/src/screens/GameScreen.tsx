@@ -5,6 +5,9 @@ import {
   castVote, resolveVote, playerWon, ROLES, speechOrder,
 } from '../domain/engine'
 import type { GameState, LobbyConfig, RoleKey, Winner } from '../domain/types'
+import { lazy, Suspense } from 'react'
+const NightScene = lazy(() => import('../three/NightScene'))
+const DayScene = lazy(() => import('../three/DayScene'))
 import { useProfile } from '../state/profileStore'
 import { ACHIEVEMENTS } from '../domain/achievements'
 
@@ -88,8 +91,6 @@ export default function GameScreen({ config, names, roleCounts, onExit, onRematc
         </div>
       )
     }
-    const icon = action === 'kill' ? (actor.role === 'mafia' ? '🔫' : actor.role === 'maniac' ? '🔪' : '🐺')
-      : action === 'heal' ? '💊' : action === 'check' ? '🔍' : '💋'
     const sceneText =
       action === 'kill' ? (actor.role === 'mafia' ? 'Пистолет в кармане. Город ничего не слышит.' : actor.role === 'maniac' ? 'Нож блеснул в темноте…' : 'Когти точут луну…')
       : action === 'heal' ? 'Чемоданчик с медикаментами открыт.'
@@ -117,11 +118,17 @@ export default function GameScreen({ config, names, roleCounts, onExit, onRematc
       }
     }
     return (
-      <div className="scene scene-night">
-        <div className="big-icon">{icon}</div>
-        <h2>{actor.name} — {t(`roles.${actor.role}`)}</h2>
-        <p className="muted">{sceneText}</p>
-        <p className="label">{t('game.night.pick')} · {t(`game.action.${action}`)}</p>
+      <div>
+        <div className="canvas-wrap night">
+          <Suspense fallback={<div className="scene-loading">🌙…</div>}>
+            <NightScene action={action} actorRole={actor.role} />
+          </Suspense>
+          <div className="scene-overlay">
+            <h2 style={{ margin: 0 }}>{actor.name} — {t(`roles.${actor.role}`)}</h2>
+            <p className="muted" style={{ margin: 0 }}>{sceneText}</p>
+          </div>
+        </div>
+        <p className="label" style={{ marginTop: 12 }}>{t('game.night.pick')} · {t(`game.action.${action}`)}</p>
         <div className="target-grid">
           {targets.map(p => (
             <button key={p.id} className={`target-btn ${selected === p.id ? 'selected' : ''}`} onClick={() => setSelected(p.id)}>
@@ -183,6 +190,8 @@ export default function GameScreen({ config, names, roleCounts, onExit, onRematc
     )
     if (speaking) {
       return (
+        <div>
+        <div className="canvas-wrap day"><Suspense fallback={<div className="scene-loading">🕯️…</div>}><DayScene seats={alive.length} /></Suspense></div>
         <div className="panel panel-pad speech-card">
           <div className="muted" style={{ textTransform: 'uppercase', letterSpacing: '.1em' }}>{t('game.day.title', { day: g.day })}</div>
           <p className="label" style={{ marginTop: 10 }}>{t('game.day.speechOf', { name: speaking.name })}</p>
@@ -193,13 +202,17 @@ export default function GameScreen({ config, names, roleCounts, onExit, onRematc
           {config.discussion.microphonesMuted && <p className="muted">🎙️ 🔇</p>}
           <button className="btn btn-primary" onClick={() => { setSpeechIdx(i => i + 1); setSpeechLeft(config.discussion.speechSeconds) }}>{t('game.day.nextSpeaker')} →</button>
         </div>
+        </div>
       )
     }
     return (
-      <div className="panel panel-pad" style={{ textAlign: 'center' }}>
-        <h2 style={{ marginTop: 0 }}>{t('game.day.title', { day: g.day })}</h2>
-        <p className="muted">{t('game.day.silence')}</p>
-        {toVote}
+      <div>
+        <div className="canvas-wrap day"><Suspense fallback={<div className="scene-loading">🕯️…</div>}><DayScene seats={alive.length} /></Suspense></div>
+        <div className="panel panel-pad" style={{ textAlign: 'center' }}>
+          <h2 style={{ marginTop: 0 }}>{t('game.day.title', { day: g.day })}</h2>
+          <p className="muted">{t('game.day.silence')}</p>
+          {toVote}
+        </div>
       </div>
     )
   }
@@ -284,6 +297,7 @@ export default function GameScreen({ config, names, roleCounts, onExit, onRematc
       <div className="panel panel-pad" style={{ textAlign: 'center' }}>
         <h2 style={{ marginTop: 0 }}>📊 {t('game.vote.result')}</h2>
         {res?.tie && <p style={{ color: 'var(--gold)' }}>{t('game.vote.tie')}</p>}
+        {res?.required != null && <p className="muted">{t('game.vote.needMajority', { n: res.required, total: res.aliveCount })}</p>}
         {tallyRows.map(r => (
           <div className="tally-row" key={r.player.id}>
             <div style={{ textAlign: 'left' }}>

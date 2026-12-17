@@ -163,10 +163,7 @@ export default function LobbyScreen({ onBack, onStart }: {
             </select>
           </div>
 
-          <label className="check">
-            <input type="checkbox" checked={config.tieEliminates} onChange={e => setConfig(c => ({ ...c, tieEliminates: e.target.checked }))} />
-            {t('lobby.tieEliminates')}
-          </label>
+          <p className="muted" style={{ fontSize: 13, margin: 0 }}>⚖️ {t('lobby.majorityNote')}</p>
         </div>
       </div>
 

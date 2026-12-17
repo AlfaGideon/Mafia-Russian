@@ -46,7 +46,6 @@
     "timerFixed": "Auto timer",
     "timerManual": "Host presses “Next”",
     "nightSeconds": "Night seconds (informational)",
-    "tieEliminates": "On a tie, eliminate a random leader",
     "roleReveal": "Reveal a dead player's role",
     "roleRevealYes": "Reveal",
     "roleRevealNo": "Keep hidden until the end",
@@ -63,7 +62,8 @@
     "start": "Start the game",
     "rolesTitle": "Role lineup",
     "autoBalance": "Auto-balance",
-    "roleCount": "Count"
+    "roleCount": "Count",
+    "majorityNote": "Elimination needs a strict majority of ALL alive players. Abstains and a single vote change nothing."
   },
   "roles": {
     "civilian": "Civilian",
@@ -125,8 +125,9 @@
       "eliminate": "Eliminate {{name}}",
       "noEliminate": "Eliminate nobody",
       "result": "Vote results",
-      "tie": "A perfect tie — nobody is eliminated",
-      "votesFor": "{{count}} vote(s)"
+      "tie": "No strict majority — nobody is eliminated",
+      "votesFor": "{{count}} vote(s)",
+      "needMajority": "Need: {{n}} of {{total}} alive votes"
     },
     "lastWord": {
       "title": "Last word — {{name}}",

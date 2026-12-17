@@ -27,8 +27,6 @@ export interface LobbyConfig {
   votingMode: VotingMode
   timerMode: 'fixed' | 'manual'
   nightSeconds: number
-  /** true: при равенстве голосов исключают случайного из равных; false: ничья = никого не исключаем */
-  tieEliminates: boolean
   sheriffVerdict: 'mafia' | 'suspicious' | 'ambiguous'
   roleReveal: 'reveal' | 'hide'
   minigames: boolean
@@ -73,6 +71,9 @@ export interface VoteResult {
   eliminatedId: number | null
   tally: Record<number, number>
   tie: boolean
+  /** сколько голосов нужно для исключения (строгое большинство от всех живых) */
+  required?: number
+  aliveCount?: number
 }
 
 export interface GameState {

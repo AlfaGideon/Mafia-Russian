@@ -294,18 +294,22 @@ export function resolveVote(state: GameState, shoutEliminatedId: number | null =
     if (target == null) continue
     tally[target] = (tally[target] ?? 0) + 1
   }
+  const aliveCount = alivePlayers(state).length
   const entries = Object.entries(tally).map(([id, n]) => [Number(id), n] as const)
   const max = entries.reduce((m, [, n]) => Math.max(m, n), 0)
   const leaders = entries.filter(([, n]) => n === max).map(([id]) => id)
+  // Исключение — только строгим большинством от ВСЕХ живых игроков.
+  // Воздержавшиеся/единичный голос ничего не решают (классика Мафии).
+  const required = Math.floor(aliveCount / 2) + 1
   let eliminatedId: number | null = null
   let tie = false
-  if (leaders.length === 1) eliminatedId = leaders[0]
-  else if (leaders.length > 1) {
-    if (state.config.tieEliminates) eliminatedId = leaders[Math.floor(nextRng(state) * leaders.length)]
-    else tie = true
+  if (max >= required) {
+    eliminatedId = leaders[Math.floor(nextRng(state) * leaders.length)]
+  } else {
+    tie = leaders.length > 1 || max > 0 // «не набралось большинства» — никого не исключаем
   }
   applyElimination(state, eliminatedId)
-  state.voteResult = { eliminatedId, tally, tie }
+  state.voteResult = { eliminatedId, tally, tie, required, aliveCount }
 }
 
 function applyElimination(state: GameState, eliminatedId: number | null) {
@@ -377,7 +381,6 @@ export function defaultLobbyConfig(): LobbyConfig {
     votingMode: 'buttons',
     timerMode: 'fixed',
     nightSeconds: 60,
-    tieEliminates: false,
     sheriffVerdict: 'mafia',
     roleReveal: 'reveal',
     minigames: true,

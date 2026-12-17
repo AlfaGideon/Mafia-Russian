@@ -124,6 +124,30 @@ describe('голосование', () => {
     expect(g.voteResult?.eliminatedId).toBeNull()
     expect(g.phase).toBe('night') // партия продолжается
   })
+
+  it('один голос против множества воздержавшихся никого не исключает', () => {
+    const g = makeGame(5, { mafia: 1, sheriff: 1, doctor: 1, civilian: 5 })
+    startDay(g); startVote(g)
+    const alive = alivePlayers(g)
+    const targetId = alive[0].id
+    for (const voter of alive) castVote(g, voter.id, voter.id === alive[1].id ? targetId : null)
+    resolveVote(g)
+    expect(g.voteResult?.eliminatedId).toBeNull()
+    expect(g.phase).toBe('night') // исключаем никого
+  })
+
+  it('строгое большинство живых голосов исключает кандидата', () => {
+    const g = makeGame(5, { mafia: 1, sheriff: 1, doctor: 1, civilian: 5 })
+    startDay(g); startVote(g)
+    const alive = alivePlayers(g)
+    const targetId = alive[0].id
+    const majority = Math.floor(alive.length / 2) + 1
+    alive.forEach((voter, i) => castVote(g, voter.id, i < majority ? targetId : null))
+    resolveVote(g)
+    expect(g.voteResult?.eliminatedId).toBe(targetId)
+    expect(g.players[targetId].alive).toBe(false)
+  })
+
 })
 
 describe('условия победы', () => {

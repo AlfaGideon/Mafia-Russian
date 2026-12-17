@@ -1,0 +1,6 @@
+model = revolve([(0.30,0.0),(0.33,0.08),(0.22,0.42),(0.30,0.72),(0.36,0.92),(0.28,1.06),(0.0,1.10)], segs=40)
+  | mat("coat", color=(0.35,0.24,0.14), roughness=0.85)
+  | add(sphere(0.335, segs=40) | mat("skin", color=(0.98,0.86,0.70), roughness=0.55) | move(0,0,1.44))
+  | add(sphere(0.055, segs=16) | scale(1,0.75,0.35) | mat("eye", color=(0.08,0.08,0.10), roughness=0.25) | move(-0.125,0.28,1.735))
+  | add(sphere(0.055, segs=16) | scale(1,0.75,0.35) | mat("eye", color=(0.08,0.08,0.10), roughness=0.25) | move(0.125,0.28,1.735))
+  | add(cyl(0.10,0.07, segs=24) | mat("cap", color=(0.85,0.85,0.80), roughness=0.8) | move(0,0,1.74))
