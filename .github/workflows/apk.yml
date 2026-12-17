@@ -2,6 +2,7 @@ name: Build Android APK (Capacitor)
 on:
   workflow_dispatch:
   push:
+    branches: [arena/6b134660-mafia-russian]
     tags: ['v*']
 
 jobs:
