@@ -179,3 +179,38 @@ select:focus, input:focus, textarea:focus { border-color: var(--gold); }
   .menu-hero .hero-icon { font-size: 44px; }
 }
 .scene-loading { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 28px; color: var(--muted); animation: float 1.6s ease-in-out infinite; }
+
+/* ===== Горизонтальная (landscape) игра ===== */
+@media (orientation: landscape) {
+  .app { height: 100dvh; overflow: hidden; }
+  .content { overflow-y: auto; height: calc(100dvh - 49px); }
+  .topbar-inner { padding: 6px 16px; }
+
+  /* Меню — горизонтальная раскладка: иконка слева, кнопки справа */
+  .menu-hero { display: grid; grid-template-areas: "icon h1" "icon p" "icon grid"; grid-template-columns: auto 1fr; align-content: center; align-items: center; text-align: left; gap: 6px 32px; padding: 12px 32px; min-height: calc(100dvh - 110px); }
+  .menu-hero .hero-icon { grid-area: icon; font-size: 128px !important; }
+  .menu-hero h1 { grid-area: h1; margin: 0; }
+  .menu-hero p { grid-area: p; margin: 0; }
+  .menu-grid { grid-area: grid; margin: 8px 0 0; max-width: 560px; grid-auto-flow: column; grid-template-columns: repeat(4, minmax(96px, 1fr)); gap: 12px; }
+  .menu-btn { padding: 16px 8px; font-size: 15px; }
+  .menu-btn span:first-child { font-size: 32px; }
+
+  /* Игра — стол занимает почти весь экран, список игроков справа */
+  .game-layout { grid-template-columns: minmax(0, 1fr) 300px; align-items: stretch; height: calc(100dvh - 96px); }
+  .game-layout > div:first-child { min-height: 0; display: flex; flex-direction: column; }
+  .canvas-wrap.night { flex: 1 1 auto; height: auto; min-height: 200px; }
+  .canvas-wrap.day { height: calc(100dvh - 300px); min-height: 120px; }
+  .players-panel { max-height: calc(100dvh - 96px); overflow-y: auto; }
+  .phase-banner { margin-bottom: 8px; padding: 8px 14px; }
+  .scene-overlay h2 { font-size: 22px; }
+
+  /* Лобби — две колонки */
+  .lobby-grid { grid-template-columns: 1fr 1fr; }
+  .panel-pad { padding: 16px 18px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .menu-hero h1 { font-size: 22px; }
+  .menu-hero .hero-icon { font-size: 84px !important; }
+  .canvas-wrap.day { height: 110px; }
+  .players-panel { font-size: 13px; }
+}
