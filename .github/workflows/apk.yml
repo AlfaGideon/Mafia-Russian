@@ -32,8 +32,18 @@ jobs:
       - name: Build debug APK
         working-directory: apps/web/android
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          java -version
+          ls -la
+          chmod +x gradlew || true
+          ls -la gradle/wrapper || true
+          if ! ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1; then
+            echo '===================== BUILD LOG (tail) ====================='
+            tail -120 build.log
+            exit 1
+          fi
+          tail -20 build.log
       - uses: actions/upload-artifact@v4
         with:
           name: mafia-dark-streets-debug-apk
