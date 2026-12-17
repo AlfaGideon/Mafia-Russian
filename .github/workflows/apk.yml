@@ -60,7 +60,7 @@ jobs:
         if: github.ref == 'refs/heads/arena/6b134660-mafia-russian'
         with:
           tag_name: prototype-latest
-          name: Мафия: Тёмные улицы — APK (прототип)
+          name: "Мафия: Тёмные улицы — APK (прототип)"
           body: Автоматическая debug-сборка для телефона из ветки arena/6b134660-mafia-russian. Новая версия этого релиза пересоздаётся при каждой сборке.
           prerelease: true
           files: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
