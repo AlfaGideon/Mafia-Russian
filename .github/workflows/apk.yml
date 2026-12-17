@@ -31,7 +31,9 @@ jobs:
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: apps/web/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mafia-dark-streets-debug-apk
