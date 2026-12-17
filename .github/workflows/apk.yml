@@ -5,6 +5,9 @@ on:
     branches: [arena/6b134660-mafia-russian]
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -53,3 +56,11 @@ jobs:
         with:
           name: mafia-dark-streets-debug-apk
           path: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/arena/6b134660-mafia-russian'
+        with:
+          tag_name: prototype-latest
+          name: Мафия: Тёмные улицы — APK (прототип)
+          body: Автоматическая debug-сборка для телефона из ветки arena/6b134660-mafia-russian. Новая версия этого релиза пересоздаётся при каждой сборке.
+          prerelease: true
+          files: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
