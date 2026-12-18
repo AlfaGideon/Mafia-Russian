@@ -1,0 +1,31 @@
+; Engine configuration file.
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Мафия — Тёмные улицы"
+run/main_scene="res://scenes/Loading.tscn"
+config/features=PackedStringArray("4.2", "GL Compatibility")
+config/icon="res://assets/app_icon.png"
+
+[autoload]
+
+Game="*res://scripts/game.gd"
+
+[display]
+
+window/size/width=1280
+window/size/height=720
+window/handheld/orientation="landscape"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+

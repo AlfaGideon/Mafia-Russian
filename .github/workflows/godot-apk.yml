@@ -1,0 +1,103 @@
+name: Build Godot Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/6b134660-mafia-russian]
+    paths:
+      - 'godot/**'
+      - '.github/workflows/godot-apk.yml'
+      - 'art/dark-streets-concepts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ensure Android SDK (platform 34 + build-tools)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="$(command -v sdkmanager)"; fi
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "JAVA_HOME=$JAVA_HOME"
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+      - name: Generate debug keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          "$JAVA_HOME/bin/keytool" -genkeypair -v -keystore "$HOME/.android/debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+      - name: Install Godot 4.2.2 headless + export templates
+        run: |
+          curl -L --fail --retry 3 -o /tmp/godot.zip \
+            https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot-bin
+          sudo install -m 0755 /tmp/godot-bin/Godot_v4.2.2-stable_linux.x86_64 /usr/local/bin/godot
+          curl -L --fail --retry 3 -o /tmp/export_templates.tpz \
+            https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_export_templates.tpz
+          rm -rf /tmp/templates && mkdir -p /tmp/templates
+          unzip -q /tmp/export_templates.tpz -d /tmp/templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.2.2.stable"
+          cp -a /tmp/templates/templates/. "$HOME/.local/share/godot/export_templates/4.2.2.stable/"
+          godot --version
+          ls "$HOME/.local/share/godot/export_templates/4.2.2.stable" | head
+      - name: Write Godot editor settings (Android SDK/JDK/debug keystore)
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          android_home = os.environ['ANDROID_HOME']
+          java_home = os.environ['JAVA_HOME']
+          home = pathlib.Path.home()
+          cfg_dir = home / '.config' / 'godot'
+          cfg_dir.mkdir(parents=True, exist_ok=True)
+          lines = [
+              '[gd_resource type="EditorSettings" format=3]',
+              '',
+              '[resource]',
+              f'export/android/android_sdk_path = "{android_home}"',
+              f'export/android/debug_keystore = "{home}/.android/debug.keystore"',
+              'export/android/debug_keystore_user = "androiddebugkey"',
+              'export/android/debug_keystore_pass = "android"',
+              f'export/android/jarsigner = "{java_home}/bin/jarsigner"',
+              f'export/java/jdk_path = "{java_home}"',
+          ]
+          (cfg_dir / 'editor_settings-4.tres').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          print(cfg_dir / 'editor_settings-4.tres')
+          PY
+      - name: Download project resources / import
+        working-directory: godot
+        run: godot --headless --import --quit
+      - name: Export debug APK
+        working-directory: godot
+        run: |
+          set +e
+          godot --headless --verbose --export-debug "Android" mafia-godot-debug.apk 2>&1 | tee export.log
+          code=${PIPESTATUS[0]}
+          echo "export exit code: $code"
+          if [ "$code" -ne 0 ]; then
+            printf '::error::%s\n' "$(tail -80 export.log | sed -e 's/%/%25/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"
+            exit "$code"
+          fi
+      - name: Show APK info
+        run: ls -lh godot/mafia-godot-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mafia-godot-debug-apk
+          path: godot/mafia-godot-debug.apk
+      - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/arena/6b134660-mafia-russian'
+        with:
+          tag_name: prototype-latest
+          name: "Мафия: Тёмные улицы — APK (прототипы)"
+          body: "Автоматические debug-сборки из ветки arena/6b134660-mafia-russian: app-debug.apk — веб/Capacitor, mafia-godot-debug.apk — Godot-версия (landscape 3D)."
+          prerelease: true
+          files: godot/mafia-godot-debug.apk
