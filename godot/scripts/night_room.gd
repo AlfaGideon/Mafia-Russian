@@ -554,7 +554,7 @@ func _on_gate_pressed() -> void:
 	if actor_chibi != null:
 		actor_chibi.queue_free()
 	var glb := "res://assets/chibi_mafia.glb" if role == Game.Role.MAFIA else "res://assets/chibi_classic.glb"
-	actor_chibi = _instance_glb(glb, Vector3(0.15, 0, -0.72), atan2(1.0, -1.25), 1.0)
+	actor_chibi = _instance_glb(glb, Vector3(0.15, 0, -0.72), atan2(-1.0, 1.18), 1.0)
 	add_child(actor_chibi)
 
 	# Заголовки (верх и панель)
