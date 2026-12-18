@@ -80,7 +80,7 @@ jobs:
         working-directory: godot
         run: |
           set +e
-          godot --headless --export-debug "Android" mafia-godot-debug.apk 2>&1 | tee export.log
+          godot --headless --verbose --export-debug "Android" mafia-godot-debug.apk 2>&1 | tee export.log
           code=${PIPESTATUS[0]}
           echo "export exit code: $code"
           if [ "$code" -ne 0 ]; then
