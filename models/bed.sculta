@@ -1,4 +1,0 @@
-model = box(1.9, 1.05, 0.28) | mat("frame", color=(0.30,0.18,0.10), roughness=0.8) | move(0,0,0.30)
-  | add(box(1.86, 1.01, 0.16) | mat("mattress", color=(0.88,0.86,0.78), roughness=0.9) | move(0,0,0.52))
-  | add(box(0.42, 0.72, 0.10) | mat("pillow", color=(0.95,0.93,0.88), roughness=0.95) | move(-0.62,0,0.65))
-  | add(box(0.12, 1.05, 0.55) | mat("head", color=(0.25,0.14,0.08), roughness=0.8) | move(-0.95,0,0.45))
