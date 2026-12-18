@@ -4,6 +4,7 @@ import {
   buildExport,
   initialLibraryData,
   parseLibraryJson,
+  requestReplacement,
   targetPathFor,
   type LibraryData,
 } from '../src/assetLibraryData'
@@ -51,6 +52,53 @@ describe('asset library JSON', () => {
       fit: 'mismatch',
       note: 'Нужна другая фактура',
     })
+  })
+
+  it('adds a replacement request with its reason to JSON without changing ready status', () => {
+    const draft = structuredClone(initialLibraryData)
+    const original = draft.locations[1].skins[0].objects.find(item => item.id === 'wall_north')!
+    original.review = { taste: 'dislike', fit: 'mismatch', note: 'Старая заметка' }
+    const next = requestReplacement(
+      draft,
+      'night',
+      'base',
+      'wall_north',
+      'Сохранить окно по центру и перерисовать обои',
+      '2026-12-18T12:00:00.000Z',
+    )
+    const requested = next.locations[1].skins[0].objects.find(item => item.id === 'wall_north')!
+    expect(requested).toMatchObject({
+      status: 'ready',
+      path: original.path,
+      replacementRequested: true,
+      replacementRequestedAt: '2026-12-18T12:00:00.000Z',
+      review: {
+        taste: 'dislike',
+        fit: 'mismatch',
+        note: 'Сохранить окно по центру и перерисовать обои',
+      },
+    })
+    const restored = parseLibraryJson(buildExport(next))
+    const exported = restored.locations[1].skins[0].objects.find(item => item.id === 'wall_north')!
+    expect(exported.replacementRequested).toBe(true)
+    expect(exported.replacementRequestedAt).toBe('2026-12-18T12:00:00.000Z')
+    expect(exported.review.note).toBe('Сохранить окно по центру и перерисовать обои')
+  })
+
+  it('imports older JSON and exports the replacement flag as false by default', () => {
+    const legacy = JSON.parse(JSON.stringify(initialLibraryData))
+    const object = legacy.locations[0].skins[0].objects[0]
+    delete object.replacementRequested
+    delete object.replacementRequestedAt
+    const restored = parseLibraryJson(JSON.stringify(legacy))
+    expect(restored.locations[0].skins[0].objects[0].replacementRequested).toBe(false)
+    const exported = JSON.parse(buildExport(restored))
+    expect(exported.locations[0].skins[0].objects[0].replacementRequested).toBe(false)
+  })
+
+  it('requires a reason and a ready asset for replacement', () => {
+    expect(() => requestReplacement(initialLibraryData, 'day', 'base', 'floor', '  ')).toThrow('причину')
+    expect(() => requestReplacement(initialLibraryData, 'night', 'skin_02_burgundy', 'floor', 'Новая палитра')).toThrow('ready')
   })
 
   it('rejects malformed JSON', () => {
