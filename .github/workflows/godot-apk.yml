@@ -58,17 +58,18 @@ jobs:
           home = pathlib.Path.home()
           cfg_dir = home / '.config' / 'godot'
           cfg_dir.mkdir(parents=True, exist_ok=True)
-          text = f'''[gd_resource type="EditorSettings" format=3]
-
-[resource]
-export/android/android_sdk_path = "{android_home}"
-export/android/debug_keystore = "{home}/.android/debug.keystore"
-export/android/debug_keystore_user = "androiddebugkey"
-export/android/debug_keystore_pass = "android"
-export/android/jarsigner = "{java_home}/bin/jarsigner"
-export/java/jdk_path = "{java_home}"
-'''
-          (cfg_dir / 'editor_settings-4.tres').write_text(text, encoding='utf-8')
+          lines = [
+              '[gd_resource type="EditorSettings" format=3]',
+              '',
+              '[resource]',
+              f'export/android/android_sdk_path = "{android_home}"',
+              f'export/android/debug_keystore = "{home}/.android/debug.keystore"',
+              'export/android/debug_keystore_user = "androiddebugkey"',
+              'export/android/debug_keystore_pass = "android"',
+              f'export/android/jarsigner = "{java_home}/bin/jarsigner"',
+              f'export/java/jdk_path = "{java_home}"',
+          ]
+          (cfg_dir / 'editor_settings-4.tres').write_text('\n'.join(lines) + '\n', encoding='utf-8')
           print(cfg_dir / 'editor_settings-4.tres')
           PY
       - name: Download project resources / import
@@ -88,6 +89,6 @@ export/java/jdk_path = "{java_home}"
         with:
           tag_name: prototype-latest
           name: "Мафия: Тёмные улицы — APK (прототипы)"
-          body: Автоматические debug-сборки из ветки arena/6b134660-mafia-russian: app-debug.apk — веб/Capacitor, mafia-godot-debug.apk — Godot-версия (landscape 3D).
+          body: "Автоматические debug-сборки из ветки arena/6b134660-mafia-russian: app-debug.apk — веб/Capacitor, mafia-godot-debug.apk — Godot-версия (landscape 3D)."
           prerelease: true
           files: godot/mafia-godot-debug.apk
