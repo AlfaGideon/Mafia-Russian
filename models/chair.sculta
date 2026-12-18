@@ -1,0 +1,8 @@
+model = box(0.52,0.46,0.055) | mat("seat", color=(0.27,0.16,0.085), roughness=0.82) | move(0,0,0.48)
+  | add(box(0.07,0.07,0.48) | mat("leg", color=(0.19,0.11,0.06), roughness=0.85) | move(-0.20,-0.17,0.24))
+  | add(box(0.07,0.07,0.48) | mat("leg", color=(0.19,0.11,0.06), roughness=0.85) | move(0.20,-0.17,0.24))
+  | add(box(0.07,0.07,0.48) | mat("leg", color=(0.19,0.11,0.06), roughness=0.85) | move(-0.20,0.17,0.24))
+  | add(box(0.07,0.07,0.48) | mat("leg", color=(0.19,0.11,0.06), roughness=0.85) | move(0.20,0.17,0.24))
+  | add(box(0.52,0.06,0.62) | mat("back", color=(0.25,0.145,0.075), roughness=0.85) | move(0,0.23,0.78))
+  | add(box(0.40,0.035,0.055) | mat("slat", color=(0.36,0.23,0.12), roughness=0.75) | move(0,0.205,0.80))
+  | add(box(0.40,0.035,0.055) | mat("slat", color=(0.36,0.23,0.12), roughness=0.75) | move(0,0.205,0.63))

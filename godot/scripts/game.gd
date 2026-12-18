@@ -12,6 +12,13 @@ const ROLE_NAMES := {
 	Role.MAFIA: "Мафия",
 }
 
+const ROLE_BADGES := {
+	Role.CIVILIAN: "🃏  КАРТА\nМИРНОГО",
+	Role.SHERIFF: "⭐  ШЕРИФ",
+	Role.DOCTOR: "💉  ДОКТОР",
+	Role.MAFIA: "🔫  МАФИЯ",
+}
+
 const DEFAULT_NAMES := ["Аня", "Борис", "Вера", "Гена", "Дина", "Егор", "Женя", "Зина", "Иван", "Катя", "Лёва", "Маша"]
 
 var rng := RandomNumberGenerator.new()
@@ -19,6 +26,14 @@ var players: Array = []          # {"name": String, "role": int, "alive": bool}
 var day: int = 1
 var log: Array[String] = []
 var winner: String = ""          # "", "town", "mafia"
+var settings := {
+	"sound": 80,
+	"music": 65,
+	"language": "ru",
+	"difficulty": "Классика",
+	"graphics": "Средняя",
+	"vibration": true,
+}
 
 func new_game(names: Array) -> void:
 	rng.randomize()
@@ -67,6 +82,9 @@ func town_alive() -> int:
 
 func role_name(role: int) -> String:
 	return ROLE_NAMES.get(role, "???")
+
+func role_badge(role: int) -> String:
+	return ROLE_BADGES.get(role, "?")
 
 ## Вызывается после любых смертей. "" если партия продолжается.
 func check_winner() -> String:

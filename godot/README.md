@@ -1,36 +1,43 @@
 # Мафия — Тёмные улицы · версия на Godot 4
 
-Горизонтальная (landscape) настольная 3D-игра в «Мафию»: все сидят за круглым столом,
-днём — обсуждение и голосование, ночью — каждый заходит в свою комнату (сейчас: спальня с кроватью).
+Горизонтальная (landscape) настольная 3D-игра в «Мафию»: все сидят за круглым столом, днём — обсуждение и голосование, ночью — каждый заходит в свою комнату. Референсы — `art/dark-streets-concepts/` (RU/EN-макеты); в игре всё собирается настоящей геометрией Godot + UI `CanvasLayer`, а не слайдшоу-картинками.
 
 ## Что внутри
 
-- `scenes/Main.tscn` — меню (выбор числа игроков 6–12)
-- `scenes/Table.tscn` — дневной стол: чиби по кругу, круговые речи, голосование строгим большинством живых
-- `scenes/NightRoom.tscn` — ночь: проход Ходной по ролям (Шериф → Мафия → Доктор), приватные ходы кнопками
-- `scenes/GameOver.tscn` — финал: победитель + вскрытие ролей + реванш
-- `scripts/game.gd` — ядро (автозагрузка `Game`): раздача, ночной резолв, победа, строгое большинство
-- `assets/*.glb` — модели, сгенерированные Sculta (chibis, bed, table, lamp)
+- `scenes/Loading.tscn` → запуск игры: заставка «ЗАГРУЗКА» с эмблемой (landscape).
+- `scenes/Main.tscn` — 3D-главное меню: круглый стол, chibi-мафия по кругу, свеча, монеты/карты, большой `ИГРАТЬ`, выбор 6–12, `RU/EN`, кнопки `?` и `⚙`.
+- `scenes/HowToPlay.tscn` — «КАК ИГРАТЬ»: день → ночь → голосование строгим большинством.
+- `scenes/Settings.tscn` — «НАСТРОЙКИ»: звук/музыка, язык, сложность, графика, вибрация (сохраняются в `Game.settings`).
+- `scenes/RoleReveal.tscn` — «ТВОЯ РОЛЬ»: приватное вскрытие роли по очереди до первой ночи.
+- `scenes/NightRoom.tscn` — ночь: ход по ролям Шериф → Мафия → Доктор (приватные ходы).
+- `scenes/Table.tscn` — день за столом: речи, голосование строгим большинством живых, монеты/карты/стулья.
+- `scenes/GameOver.tscn` — финал: победитель, вскрытие, реванш.
+- `scripts/game.gd` — ядро (автозагрузка `Game`): раздача, ночь, строгое большинство, `Game.settings`.
+- `assets/*.glb` — модели, сгенерированные Sculta (`chibis`, `bed`, `table`, `lamp`, `chair`, `coin`, `card`); `assets/app_icon.png` — выбранная иконка из концептов.
 
 ## Как запустить (на вашем компьютере)
 
-1. Установите **Godot 4.2 или новее** (Standard, не .NET): https://godotengine.org/download
+1. Установите **Godot 4.2 или новее** (Standard, не .NET).
 2. В редакторе: Import → выберите папку `godot/` → Open.
-3. F5 (запустить). Игра стартует горизонтально (1280×720).
+3. F5. Игра стартует landscape 1280×720: `Loading → Main → RoleReveal → NightRoom/Table/GameOver`.
+
+## Проверка в этой среде
+
+- Бинарь Godot в sandbox **недоступен**; проект не запускался здесь.
+- Проверено: `gdparse` — вся `scripts/*.gd` проходит синтаксис; `gdlint` — только предупреждения по длине строк.
+- Модели — Sculta `eval --strict`: `chair.glb`, `coin.glb`, `card.glb` собраны и скопированы в `assets/`; исходники `.sculta/.png` в `models/`.
+
+## API/модель
+
+- Landscape only: `window/handheld/orientation="landscape"`, stretch `canvas_items`, 1280×720.
+- Голосование — исключение только строгим большинством от всех живых.
+- Classic core now; advanced GDD roles (Дон/Маньяк/Купидон и т.д.) — референсы в концептах, отдельная итерация.
+- Concept images are not loaded as scenes; they define palette/composition/UI. Runtime text must come from localization (RU now, EN stub in menu/settings), not from AI images.
 
 ## Как собрать APK для телефона
 
-1. В редакторе: **Editor → Manage Export Templates** → Download and Install (~700 МБ, один раз).
-2. Установите Android SDK (Android Studio или command-line tools) и **JDK 17**; в Godot: **Editor → Editor Settings → Export → Android** укажите пути `adb`, `Android SDK root`, `Java home`.
-3. **Project → Export… → Add… → Android** → проверьте package name `com.alfagideon.mafiadarkstreets.godot` → **Export Project** → `mafia.apk`.
-4. Установите на телефон (разрешив установку из неизвестных источников).
+1. Godot: **Editor → Manage Export Templates** (Standard).
+2. Установить Android SDK + JDK 17; указать пути в Editor Settings → Export → Android.
+3. **Project → Export → Android** → package `com.alfagideon.mafiadarkstreets.godot` → Export.
 
-или быстрее всего, чтобы просто посмотреть:
-
-- **Project → Export → Web** → открыть `index.html` в браузере с WebGL — игры выглядят одинаково и там.
-
-## Честные оговорки
-
-- Этот проект написан и **синтаксически проверен** (gdtoolkit `gdparse`/`gdlint` — чисто), но в этой среде не запускался (нет бинаря Godot и он недоступен из sandbox). Первый запуск — у вас; мелкие ошибки правятся прямо в редакторе Godot (F5 покажет строку).
-- Правила в Godot-версии — классическое ядро (Шериф/Доктор/Мафия, строгое большинство, победа город/мафия). Полное дерево ролей из опросника (Дон, Путана, Камикадзе, Маньяк, Оборотень, влюблённые, мини-игры, магазин, Supabase) живёт в веб-версии (`apps/web/`) и описано в `docs/GDD.md`; портирование — следующая итерация.
-- Модели — стилизованные low-poly (Sculta), не финальный нуар.
+> Текущий APK в `prototype-latest` — Capacitor/веб-сборка с новым логотипом. Godot-APK пока собирается только вручную; отдельный Godot-CI — следующая задача.

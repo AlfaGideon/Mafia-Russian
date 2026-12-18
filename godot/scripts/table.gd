@@ -62,7 +62,21 @@ func _build_room() -> void:
 	floor_mesh.material_override = floor_mat
 	add_child(floor_mesh)
 
-	add_child(_instance_glb("res://assets/table.glb", Vector3(0, 0, 0), 0.0))
+	add_child(_instance_glb("res://assets/table.glb", Vector3(0, 0, 0), 0.0, 1.0))
+
+	# Монеты и карты на столе — как в концепте
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	for _i in 16:
+		var a := rng.randf_range(0.0, TAU)
+		var r := rng.randf_range(0.16, 0.62)
+		var p := Vector3(cos(a) * r, 0.75, sin(a) * r)
+		add_child(_instance_glb("res://assets/coin.glb", p, rng.randf_range(0.0, TAU), 0.8))
+	for _i in 7:
+		var a := rng.randf_range(0.0, TAU)
+		var r := rng.randf_range(0.22, 0.58)
+		var p := Vector3(cos(a) * r, 0.76, sin(a) * r)
+		add_child(_instance_glb("res://assets/card.glb", p, rng.randf_range(0.0, TAU), 0.85))
 
 	# Свеча на столе
 	var candle_mesh := MeshInstance3D.new()
@@ -100,9 +114,12 @@ func _build_room() -> void:
 		var angle := (float(k) / float(n)) * TAU
 		var pos := Vector3(cos(angle) * radius, 0, sin(angle) * radius)
 		var glb := "res://assets/chibi_mafia.glb" if Game.players[i]["role"] == Game.Role.MAFIA else "res://assets/chibi_classic.glb"
-		var chibi := _instance_glb(glb, pos, 0.0)
+		var chibi := _instance_glb(glb, pos, 0.0, 0.82)
 		chibi.rotation.y = atan2(-pos.x, -pos.z)
 		add_child(chibi)
+		var chair := _instance_glb("res://assets/chair.glb", pos * 1.22, 0.0, 0.62)
+		chair.rotation.y = atan2(pos.x, pos.z)
+		add_child(chair)
 		var tag := Label3D.new()
 		tag.text = str(Game.players[i]["name"])
 		tag.font_size = 42
@@ -112,11 +129,12 @@ func _build_room() -> void:
 		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		add_child(tag)
 
-func _instance_glb(path: String, pos: Vector3, rot_y: float) -> Node3D:
+func _instance_glb(path: String, pos: Vector3, rot_y: float, scale_factor: float) -> Node3D:
 	var packed := load(path) as PackedScene
 	var node := packed.instantiate() as Node3D
 	node.position = pos
 	node.rotation.y = rot_y
+	node.scale = Vector3.ONE * scale_factor
 	return node
 
 func _build_ui() -> void:

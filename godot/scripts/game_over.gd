@@ -74,7 +74,7 @@ func _on_rematch() -> void:
 	for p in Game.players:
 		names.append(str(p["name"]))
 	Game.new_game(Array(names))
-	get_tree().change_scene_to_file("res://scenes/NightRoom.tscn")
+	get_tree().change_scene_to_file("res://scenes/RoleReveal.tscn")
 
 func _on_menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/Main.tscn")
