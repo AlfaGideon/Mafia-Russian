@@ -22,7 +22,9 @@ export interface SkinObject extends LibraryObject {
   status: AssetStatus
   review: ObjectReview
   isNew: boolean
+  replacementRequested: boolean
   requestedAt?: string
+  replacementRequestedAt?: string
 }
 
 export interface LibrarySkin {
@@ -130,6 +132,7 @@ function makeSkin(
         status: ready ? 'ready' : 'missing',
         review: emptyReview(),
         isNew: false,
+        replacementRequested: false,
       }
     }),
   }
@@ -213,8 +216,12 @@ function normalizeObject(value: unknown, locationId: string, skinId: string): Sk
     status,
     review: normalizeReview(value.review),
     isNew: value.isNew === true,
+    replacementRequested: value.replacementRequested === true,
   }
   if (typeof value.requestedAt === 'string') normalized.requestedAt = value.requestedAt
+  if (normalized.replacementRequested && typeof value.replacementRequestedAt === 'string') {
+    normalized.replacementRequestedAt = value.replacementRequestedAt
+  }
   return normalized
 }
 
@@ -321,10 +328,52 @@ export function addCustomObject(
                 status: 'requested' as const,
                 review: { taste: null, fit: null, note: note.trim() },
                 isNew: true,
+                replacementRequested: false,
                 requestedAt,
               },
             ],
           })),
+        }
+      : item),
+  }
+}
+
+export function requestReplacement(
+  data: LibraryData,
+  locationId: string,
+  skinId: string,
+  objectId: string,
+  reason: string,
+  requestedAt = new Date().toISOString(),
+): LibraryData {
+  const trimmedReason = reason.trim()
+  if (!trimmedReason) throw new Error('Добавьте причину замены')
+  const location = data.locations.find(item => item.id === locationId)
+  if (!location) throw new Error('Location not found')
+  const skin = location.skins.find(item => item.id === skinId)
+  if (!skin) throw new Error('Skin not found')
+  const target = skin.objects.find(item => item.id === objectId)
+  if (!target) throw new Error('Object not found')
+  if (target.status !== 'ready') throw new Error('Replacement is available only for ready assets')
+
+  return {
+    ...data,
+    locations: data.locations.map(item => item.id === locationId
+      ? {
+          ...item,
+          skins: item.skins.map(currentSkin => currentSkin.id === skinId
+            ? {
+                ...currentSkin,
+                objects: currentSkin.objects.map(currentObject => currentObject.id === objectId
+                  ? {
+                      ...currentObject,
+                      review: { ...currentObject.review, note: trimmedReason },
+                      replacementRequested: true,
+                      replacementRequestedAt: requestedAt,
+                    }
+                  : currentObject),
+              }
+            : currentSkin),
         }
       : item),
   }

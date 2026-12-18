@@ -6,6 +6,7 @@ import {
   buildExport,
   loadLibrary,
   parseLibraryJson,
+  requestReplacement,
   saveLibrary,
   type LibraryData,
   type LibraryLocation,
@@ -112,11 +113,13 @@ function AssetCard({
   url,
   onOpen,
   onReview,
+  onReplace,
 }: {
   item: SkinObject
   url: string
   onOpen: () => void
   onReview: (review: ObjectReview) => void
+  onReplace: () => void
 }) {
   const hasImage = item.status === 'ready' && Boolean(url)
   return (
@@ -138,7 +141,16 @@ function AssetCard({
             {item.status === 'ready' ? '✓ готово' : item.status === 'requested' ? '✦ в запросе' : '+ не сгенерирован'}
           </span>
           {item.status === 'ready' && <ReviewButtons review={item.review} onChange={onReview} />}
+          {item.status === 'ready' && (
+            <button
+              type="button"
+              className={`replace-btn ${item.replacementRequested ? 'active' : ''}`}
+              onClick={onReplace}
+              aria-label={`Заменить ${item.name}`}
+            >↻ Заменить</button>
+          )}
         </div>
+        {item.replacementRequested && <span className="replacement-label">↻ замена запрошена</span>}
       </div>
     </article>
   )
@@ -154,6 +166,7 @@ export default function AssetLibraryScreen({ onBack }: Props) {
   const [newName, setNewName] = useState('')
   const [newNote, setNewNote] = useState('')
   const [formError, setFormError] = useState('')
+  const [replacementError, setReplacementError] = useState('')
   const [importOpen, setImportOpen] = useState(false)
   const [importText, setImportText] = useState('')
   const [importError, setImportError] = useState('')
@@ -161,6 +174,7 @@ export default function AssetLibraryScreen({ onBack }: Props) {
   const toastTimer = useRef<number | null>(null)
 
   useEffect(() => saveLibrary(data), [data])
+  useEffect(() => setReplacementError(''), [selectedRef])
   useEffect(() => () => {
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current)
   }, [])
@@ -224,6 +238,29 @@ export default function AssetLibraryScreen({ onBack }: Props) {
     }
   }
 
+  const openReplacement = (ref: ObjectRef) => {
+    setSelectedRef(ref)
+    setReplacementError('')
+  }
+
+  const submitReplacement = () => {
+    if (!selectedRef || !selected) return
+    try {
+      const next = requestReplacement(
+        data,
+        selectedRef.locationId,
+        selectedRef.skinId,
+        selectedRef.objectId,
+        selected.object.review.note,
+      )
+      setData(next)
+      setReplacementError('')
+      notify('Запрос на замену добавлен в JSON')
+    } catch (error) {
+      setReplacementError(error instanceof Error ? error.message : 'Не удалось оформить замену')
+    }
+  }
+
   const copyJson = async () => {
     try {
       await navigator.clipboard.writeText(exportJson)
@@ -281,6 +318,7 @@ export default function AssetLibraryScreen({ onBack }: Props) {
       <div className="library-legend panel">
         <strong>Оценки:</strong> 👍 нравится · 👎 не нравится · ✓ соответствует · ✕ не соответствует.
         <span>Пустой <b>+</b> — отсутствующий ассет, золотая <b>✦</b> — заявка на генерацию.</span>
+        <span><b>↻ Заменить</b> — заявка на перерисовку готового ассета с причиной в заметке.</span>
       </div>
 
       <div className="location-list">
@@ -347,6 +385,7 @@ export default function AssetLibraryScreen({ onBack }: Props) {
                                   item={item}
                                   url={assetUrl(item.path)}
                                   onOpen={() => setSelectedRef({ locationId: location.id, skinId: skin.id, objectId: item.id })}
+                                  onReplace={() => openReplacement({ locationId: location.id, skinId: skin.id, objectId: item.id })}
                                   onReview={review => updateObject(
                                     { locationId: location.id, skinId: skin.id, objectId: item.id },
                                     current => ({ ...current, review }),
@@ -421,6 +460,9 @@ export default function AssetLibraryScreen({ onBack }: Props) {
               <span className={`status-label ${selected.object.status}`}>
                 {selected.object.status === 'ready' ? '✓ готово' : selected.object.status === 'requested' ? '✦ заявка на генерацию' : '+ не сгенерирован'}
               </span>
+              {selected.object.replacementRequested && (
+                <span className="replacement-label modal-replacement-label">↻ замена запрошена</span>
+              )}
               <code>{selected.object.targetPath}</code>
             </div>
             <div className="review-editor">
@@ -441,18 +483,34 @@ export default function AssetLibraryScreen({ onBack }: Props) {
                 />
               </div>
               <label className="field">
-                <span className="label">Заметка для генерации или коррекции</span>
+                <span className="label">
+                  {selected.object.status === 'ready' ? 'Причина замены (включится в JSON)' : 'Заметка для генерации или коррекции'}
+                </span>
                 <textarea
                   value={selected.object.review.note}
-                  placeholder="Например: сохранить геометрию, изменить только палитру…"
-                  onChange={event => updateObject(selectedRef!, current => ({
-                    ...current,
-                    review: { ...current.review, note: event.target.value },
-                  }))}
+                  placeholder={selected.object.status === 'ready'
+                    ? 'Опишите, что нужно перерисовать и что сохранить…'
+                    : 'Например: сохранить геометрию, изменить только палитру…'}
+                  onChange={event => {
+                    setReplacementError('')
+                    updateObject(selectedRef!, current => ({
+                      ...current,
+                      review: { ...current.review, note: event.target.value },
+                    }))
+                  }}
                 />
               </label>
+              {replacementError && <p className="error-text" role="alert">{replacementError}</p>}
             </div>
             <div className="toolbar modal-actions">
+              {selected.object.status === 'ready' && (
+                <button
+                  type="button"
+                  className="btn btn-primary replace-modal-btn"
+                  onClick={submitReplacement}
+                  aria-label={selected.object.replacementRequested ? 'Обновить заявку на замену' : 'Запросить замену'}
+                >↻ Заменить</button>
+              )}
               {selected.object.status === 'missing' && (
                 <button
                   type="button"
