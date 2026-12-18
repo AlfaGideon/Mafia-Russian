@@ -78,7 +78,15 @@ jobs:
         run: godot --headless --import --quit
       - name: Export debug APK
         working-directory: godot
-        run: godot --headless --export-debug "Android" mafia-godot-debug.apk
+        run: |
+          set +e
+          godot --headless --export-debug "Android" mafia-godot-debug.apk 2>&1 | tee export.log
+          code=${PIPESTATUS[0]}
+          echo "export exit code: $code"
+          if [ "$code" -ne 0 ]; then
+            printf '::error::%s\n' "$(tail -80 export.log | sed -e 's/%/%25/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"
+            exit "$code"
+          fi
       - name: Show APK info
         run: ls -lh godot/mafia-godot-debug.apk
       - uses: actions/upload-artifact@v4
